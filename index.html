@@ -130,6 +130,8 @@
   .ritem b{display:block;margin-bottom:4px}
   .ritem .rq{font-weight:600;margin-bottom:6px}
   .ritem .ans{color:var(--accent2);font-weight:600;margin:6px 0}
+  .ritem .ans.ok{background:#d3f0e0;border:1px solid #9fdcbe;border-left:5px solid var(--ok);padding:8px 12px;border-radius:8px;color:#0f6b4d;margin:8px 0}
+  .ritem .ans.bad{background:var(--badstrong);border:1px solid #eeb6b1;border-left:5px solid var(--bad);padding:8px 12px;border-radius:8px;color:#8f2a22;margin:8px 0}
   .ritem .mark{font-size:.78rem;font-weight:700;white-space:nowrap;flex:0 0 auto}
   .ritem .mark.ok{color:var(--ok)}
   .ritem .mark.bad{color:#fff;background:var(--bad);padding:2px 8px;border-radius:20px}
@@ -139,11 +141,22 @@
   .ritem .opt{font-size:.88rem;padding:8px 11px;cursor:default}
   .ritem .opt.wrong{background:var(--badstrong);border:2px solid var(--bad);border-left-width:5px;font-weight:700}
   .ritem .opt.wrong .otext{text-decoration:line-through;text-decoration-color:rgba(196,69,59,.55)}
-  .ritem .opt.right{background:var(--okbg);border:2px solid var(--ok);border-left-width:5px;font-weight:700}
+  .ritem .opt.right{background:#d3f0e0;border:2px solid var(--ok);border-left-width:5px;font-weight:700}
   .ritem .stmt{font-size:.88rem;padding:8px 11px}
   .ritem .stmt.wrong{background:var(--badstrong);border:2px solid var(--bad);border-left-width:5px}
   .ritem .stmt.wrong .txt{font-weight:700}
+  .ritem .stmt.right{background:var(--okbg);border:2px solid var(--ok);border-left-width:5px}
+  .ritem .stmt.right .txt{font-weight:700;color:#0f6b4d}
   .ritem .yn{width:30px;height:30px;font-size:.82rem}
+  /* câu trả lời ngắn trong bảng xem lại */
+  .ritem .short{margin:8px 0;padding:8px 11px;border-radius:8px;font-size:.88rem}
+  .ritem .short-right{background:var(--okbg);border:2px solid var(--ok);border-left-width:5px;color:#0f6b4d}
+  .ritem .short-wrong{background:var(--badstrong);border:2px solid var(--bad);border-left-width:5px;color:#8f2a22}
+  .ritem .short .mine{margin-bottom:4px;font-weight:700}
+  .ritem .short .right{margin-top:4px;font-weight:700;color:#0f6b4d}
+  /* trong bảng xem lại: nút đúng luôn xanh, nút người chơi chọn sai luôn đỏ */
+  .ritem .yn.right{background:#d3f0e0 !important;color:#0f6b4d !important;border-color:var(--ok) !important;box-shadow:0 0 0 3px #b7e6cf !important}
+  .ritem .yn.pickwrong{background:var(--badstrong) !important;color:#8f2a22 !important;border-color:var(--bad) !important;box-shadow:0 0 0 3px #f0bdb8 !important}
   .empty{text-align:center;color:var(--sub);padding:30px 10px}
   footer{text-align:center;font-size:.8rem;color:var(--sub);padding:10px 0 30px}
   @media(max-width:640px){h1{font-size:1.2rem}.tab{padding:9px 12px;font-size:.85rem}.card{padding:15px}.count{margin-left:0;width:100%}.yn{width:32px;height:32px}.timer{font-size:.85rem}}
@@ -270,6 +283,20 @@ function givenText(q,r){
   if(q.type==='ds') return (r.values||[]).map(v=>v===null||v===undefined?'?':(v?'Đ':'S')).join(' – ');
   return String(r.value||'');
 }
+/* lựa chọn của người chơi, ghi đầy đủ để dễ đối chiếu */
+function givenFull(q,r){
+  if(!r) return '';
+  if(q.type==='mc') return String.fromCharCode(65+r.value)+'. '+(q.options[r.value]||'');
+  if(q.type==='ds') return (r.values||[]).map((v,i)=>(i+1)+'. '+(v===null||v===undefined?'?':(v?'Đ':'S'))).join('  ');
+  return String(r.value||'');
+}
+/* gợi ý ô nhập cho câu trả lời ngắn — theo DẠNG đáp án, không bao giờ lộ đáp án thật */
+function shortHint(q){
+  /* mã sắp xếp (≥3 chữ số, ví dụ 2143) → gợi ý 2 kiểu nhập */
+  if(/^\d{3,}$/.test(String(q&&q.answer||'').trim())) return 'ví dụ 1234 hoặc 1,2,3,4';
+  /* câu đo đạc → ví dụ trung tính, khác đáp án thật */
+  return 'ví dụ: 2,6 cm';
+}
 
 /* ---------- lựa chọn 1 đáp án (nút tròn) ---------- */
 function mcHTML(q, selected, revealed, locked, mk){
@@ -292,7 +319,7 @@ function dsHTML(q, values, revealed, locked, mk){
     </div>`;
   }).join('');
 }
-/* ---------- hiển thị lựa chọn trong bảng xem lại (ô sai tô nền đỏ) ---------- */
+/* ---------- hiển thị lựa chọn trong bảng xem lại (sai tô đỏ, đúng tô xanh) ---------- */
 function reviewOpts(q,r){
   if(q.type==='mc'){
     return '<div class="opts">'+(q.options||[]).map((o,i)=>{
@@ -307,13 +334,25 @@ function reviewOpts(q,r){
       const ans=(q.answer||[])[i];
       const mine=(r&&r.values)?r.values[i]:null;
       const bad = mine!==null&&mine!==undefined&&mine!==ans;
-      const tag = bad ? `<b class="mark bad">✘ Bạn chọn ${mine?'Đ':'S'}</b>` : '';
-      const cls=['stmt',bad?'wrong':''].join(' ').trim();
+      const good = mine!==null&&mine!==undefined&&mine===ans;
+      const cls=['stmt',bad?'wrong':(good?'right':'')].join(' ').trim();
+      const yCls=['yn tag y',(mine===true?'on':''),(ans===true?'right':''),((mine===true&&bad)?'pickwrong':'')].join(' ').trim();
+      const nCls=['yn tag n',(mine===false?'on':''),(ans===false?'right':''),((mine===false&&bad)?'pickwrong':'')].join(' ').trim();
+      const tagBad = bad ? `<b class="mark bad">✘ Bạn chọn ${mine?'Đ':'S'}</b>` : '';
+      const tagGood = good ? `<b class="mark ok">✔ Bạn chọn đúng</b>` : '';
       return `<div class="${cls}"><span class="txt">${h(o)}</span>
-        <span class="yn tag y ${ans===true?'on':''} ${ans===true?'right':''}">Đ</span>
-        <span class="yn tag n ${ans===false?'on':''} ${ans===false?'right':''}">S</span>
-        <b class="mark ok">✔ đáp án</b>${tag}</div>`;
+        <span class="${yCls}">Đ</span><span class="${nCls}">S</span>
+        ${tagBad}${tagGood}</div>`;
     }).join('')+'</div>';
+  }
+  if(q.type==='short'){
+    const mine=(r&&r.value)?String(r.value):'';
+    const correct = mine!=='' && norm(mine)===norm(String(q.answer||''));
+    const wrong = mine!=='' && !correct;
+    return `<div class="short ${wrong?'short-wrong':(correct?'short-right':'')}">
+      <div class="mine">${wrong?'✘ Bạn trả lời: ':'✔ Bạn trả lời: '}${h(mine||'— chưa nhập —')}</div>
+      ${!correct?`<div class="right">✔ Đáp án đúng: ${h(q.answerText)}</div>`:''}
+    </div>`;
   }
   return '';
 }
@@ -362,7 +401,7 @@ const app={
         body=`<div class="opts">${mcHTML(q, p&&p.value!==undefined?p.value:null, open, false, i=>`app.pickList(${q.id},${i})`)}</div>`;
       }else if(q.type==='ds'){
         body=`<div class="opts">${dsHTML(q, p&&p.values?p.values:null, open, false, (i,v)=>`app.pickListDS(${q.id},${i},${v})`)}</div>`;
-      }else{        body=`<div class="opts"><div class="field"><input type="text" placeholder="Nhập đáp án của bạn (ví dụ: 5,3 cm)" value="${h(p&&p.value?p.value:'')}" oninput="app.listShortInput(${q.id},this.value)"></div>
+      }else{        body=`<div class="opts"><div class="field"><input type="text" placeholder="Nhập đáp án của bạn (${shortHint(q)})" value="${h(p&&p.value?p.value:'')}" oninput="app.listShortInput(${q.id},this.value)"></div>
           <button class="btn ghost sm" onclick="app.listShortCheck(${q.id})">Kiểm tra → mở đáp án + chú dẫn</button></div>`;
       }
       let picked='';
@@ -466,6 +505,11 @@ const app={
     if(q.type==='mc') return r.value===q.answer;
     if(q.type==='ds') return Array.isArray(q.answer)&&r.values.length===q.answer.length&&r.values.every((v,i)=>v===q.answer[i]);
     const inV=String(r.value||'').trim(), an=String(q.answer||'').trim();
+    /* câu sắp xếp (đáp án là mã ≥3 chữ số, vd 2143): chấp nhận "2143", "2,1,4,3", "2 → 1 → 4 → 3" — so khớp chuỗi chữ số */
+    if(/^\d{3,}$/.test(an)){
+      const digits=String(r.value||'').replace(/\D/g,'');
+      return digits!=='' && digits===an;
+    }
     if(norm(inV)===norm(an)) return true;
     const a=num(String(inV).replace(/[^\d.,]/g,'')),b=num(String(an).replace(/[^\d.,]/g,''));
     return a!==null&&b!==null&&Math.abs(a-b)<1e-6;
@@ -499,7 +543,7 @@ const app={
         +'<div class="opts">'+dsHTML(q, r&&r.values?r.values:null, false, false, (i,v)=>`app.pickDS(${i},${v})`)+'</div>';
     }else{
       box.innerHTML='<div class="hint">Gõ đáp án của bạn (số, có thể kèm đơn vị) rồi nhấn Enter.</div>'
-        +'<div class="field"><input id="short-input" type="text" autocomplete="off" value="'+h(r&&r.value?r.value:'')+'" placeholder="Ví dụ: 5,3 cm" oninput="app.shortInput(this.value)" onkeydown="if(event.key===\'Enter\')app.commitShort()"></div>';
+        +'<div class="field"><input id="short-input" type="text" autocomplete="off" value="'+h(r&&r.value?r.value:'')+'" placeholder="'+h(shortHint(q).charAt(0).toUpperCase()+shortHint(q).slice(1))+'" oninput="app.shortInput(this.value)" onkeydown="if(event.key===\'Enter\')app.commitShort()"></div>';
     }
     /* trong lúc chơi không hiện đáp án — chỉ hiện sau khi hết giờ hoặc bấm Kết thúc */
     document.getElementById('btn-prev').disabled=this.idx===0;
