@@ -32,9 +32,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 3, group: "Bài mẫu 3", num: 3, type: "short",
+    id: 3, group: "Bài mẫu 3", num: 3, type: "mc",
     question: "Vạch số 0 của một chiếc thước bị mòn. Đặt thước như hình bên thì một đầu vật ngang vạch 2 cm, đầu kia ngang vạch 7,3 cm. Chiều dài của vật bằng bao nhiêu cm?",
-    answer: "5,3",
+    options: ["5,3 cm", "5,2 cm", "5,4 cm", "7,3 cm"],
+    answer: 0,
     answerText: "5,3 cm",
     solution: "Chiều dài vật = 7,3 − 2 = 5,3 (cm). Đáp án: 5,3 cm. Ghi nhớ: khi đầu vật không trùng vạch 0, lấy số chỉ ở đầu này trừ số chỉ ở đầu kia.",
     fig: "figures/c03_thuoc_do.png",
@@ -44,10 +45,11 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 4, group: "Bài mẫu 4", num: 4, type: "short",
+    id: 4, group: "Bài mẫu 4", num: 4, type: "mc",
     question: "Sắp xếp các bước đo lực bằng lực kế theo đúng thứ tự: (1) Điều chỉnh để kim chỉ đúng vạch 0; (2) Ước lượng độ lớn lực để chọn lực kế phù hợp; (3) Đọc và ghi kết quả đo; (4) Móc vật vào lực kế, giữ lực kế theo phương của lực cần đo.",
-    answer: "2143",
-    answerText: "2 → 1 → 4 → 3 (phiếu: 2143)",
+    options: ["1234", "2134", "3421", "2143"],
+    answer: 3,
+    answerText: "2143",
     solution: "Ước lượng (2) → chỉnh kim về 0 (1) → móc vật, giữ đúng phương (4) → đọc kết quả (3). Đáp án: 2143. Ghi nhớ: bước “điều chỉnh về 0” luôn làm trước khi đặt vật hoặc tác dụng lực.",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Bài mẫu 4 – Phần III – Trắc nghiệm trả lời ngắn", section: "Lời giải có sẵn trong đề cương", page: "trang 2", note: ""},
@@ -235,9 +237,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 21, group: "Đề 4 – Phần III", num: 1, type: "short",
+    id: 21, group: "Đề 4 – Phần III", num: 1, type: "mc",
     question: "Một mũi tên dài 4 cm biểu diễn một lực theo tỉ xích 1 cm ứng với 5 N. Độ lớn của lực bằng bao nhiêu niutơn?",
-    answer: "20",
+    options: ["4 N", "20 N", "9 N", "10 N"],
+    answer: 1,
     answerText: "20 N",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 1", section: "Câu 1", page: "trang 4 (đề 4: trang 2)", note: "Độ lớn lực = (độ dài mũi tên ÷ độ dài đoạn tỉ xích) × giá trị đoạn tỉ xích = 4 × 5 = 20 N."},
@@ -245,9 +248,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 22, group: "Đề 4 – Phần III", num: 2, type: "short",
+    id: 22, group: "Đề 4 – Phần III", num: 2, type: "mc",
     question: "Đổi 350 g ra kilôgam (kg).",
-    answer: "0,35",
+    options: ["35 kg", "0,35 kg", "3,5 kg", "0,035 kg"],
+    answer: 1,
     answerText: "0,35 kg",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 2", section: "Câu 2", page: "trang 4 (đề 4: trang 2)", note: "1 kg = 1000 g nên 350 g = 350 : 1000 = 0,35 kg."},
@@ -255,9 +259,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 23, group: "Đề 4 – Phần III", num: 3, type: "short",
+    id: 23, group: "Đề 4 – Phần III", num: 3, type: "mc",
     question: "Đổi 2 phút 30 giây ra giây.",
-    answer: "150",
+    options: ["150 s", "15 s", "90 s", "30 s"],
+    answer: 0,
     answerText: "150 s",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 3", section: "Câu 3", page: "trang 4 (đề 4: trang 2)", note: "1 phút = 60 s nên 2 phút 30 giây = 2 × 60 + 30 = 150 s."},
@@ -265,9 +270,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 24, group: "Đề 4 – Phần III", num: 4, type: "short",
+    id: 24, group: "Đề 4 – Phần III", num: 4, type: "mc",
     question: "Nhiệt độ 30 °C tương ứng với bao nhiêu °F?",
-    answer: "86",
+    options: ["86 °F", "62 °F", "104 °F", "30 °F"],
+    answer: 0,
     answerText: "86 °F",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 4", section: "Câu 4", page: "trang 4 (đề 4: trang 2)", note: "t(°F) = t(°C) × 1,8 + 32 = 30 × 1,8 + 32 = 54 + 32 = 86 °F."},
@@ -275,9 +281,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 25, group: "Đề 4 – Phần III", num: 5, type: "short",
+    id: 25, group: "Đề 4 – Phần III", num: 5, type: "mc",
     question: "Một lực có độ lớn 30 N được biểu diễn theo tỉ xích 1 cm ứng với 10 N. Mũi tên biểu diễn lực dài bao nhiêu cm?",
-    answer: "3",
+    options: ["10 cm", "3 cm", "30 cm", "300 cm"],
+    answer: 1,
     answerText: "3 cm",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 5", section: "Câu 5", page: "trang 4 (đề 4: trang 2)", note: "Độ dài mũi tên = độ lớn lực ÷ giá trị một đoạn tỉ xích = 30 : 10 = 3 cm."},
@@ -285,10 +292,11 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 26, group: "Đề 4 – Phần III", num: 6, type: "short",
+    id: 26, group: "Đề 4 – Phần III", num: 6, type: "mc",
     question: "Sắp xếp các bước biểu diễn một lực bằng mũi tên theo đúng thứ tự: (1) Vẽ mũi tên có gốc tại điểm đặt, đúng phương, chiều và độ dài vừa tính; (2) Tính độ dài mũi tên từ độ lớn của lực và tỉ xích; (3) Chọn tỉ xích thích hợp; (4) Ghi kí hiệu của lực bên cạnh mũi tên.",
-    answer: "3214",
-    answerText: "3 → 2 → 1 → 4 (phiếu: 3214)",
+    options: ["1234", "3214", "2341", "4321"],
+    answer: 1,
+    answerText: "3214",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 4 – Phần III – Trắc nghiệm trả lời ngắn – Câu 6", section: "Câu 6", page: "trang 4 (đề 4: trang 2)", note: "Phải chọn tỉ xích (3) trước khi tính độ dài (2), rồi vẽ mũi tên (1), cuối cùng ghi kí hiệu (4). Cùng trình tự với Bài mẫu 4 (chỉnh về 0 trước khi đặt vật)."},
       {doc: "Khoa học tự nhiên 6 (NXB Giáo dục và Đào tạo)", part: "Chương VIII: Lực trong đời sống – Bài 41: Biểu diễn lực", section: "mục 4 – Biểu diễn lực bằng mũi tên (Hình 41.6)", page: "trang 149–150", note: "Sách: chọn tỉ xích trước, vẽ mũi tên theo phương và chiều của lực, rồi ghi kí hiệu lực; độ dài mũi tên biểu diễn độ lớn của lực."},
@@ -480,9 +488,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 43, group: "Đề 5 – Phần III", num: 1, type: "short",
+    id: 43, group: "Đề 5 – Phần III", num: 1, type: "mc",
     question: "Lực F được biểu diễn bằng mũi tên dài 2,5 cm, tỉ xích 1 cm ứng với 4 N. Độ lớn của lực F bằng bao nhiêu niutơn?",
-    answer: "10",
+    options: ["2,5 N", "10 N", "4 N", "16 N"],
+    answer: 1,
     answerText: "10 N",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 1", section: "Câu 1", page: "trang 6 (đề 5: trang 2)", note: "F = 2,5 × 4 = 10 N."},
@@ -490,9 +499,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 44, group: "Đề 5 – Phần III", num: 2, type: "short",
+    id: 44, group: "Đề 5 – Phần III", num: 2, type: "mc",
     question: "Đổi 0,8 m ra milimét (mm).",
-    answer: "800",
+    options: ["8 mm", "80 mm", "800 mm", "8000 mm"],
+    answer: 2,
     answerText: "800 mm",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 2", section: "Câu 2", page: "trang 6 (đề 5: trang 2)", note: "1 m = 1000 mm nên 0,8 m = 0,8 × 1000 = 800 mm."},
@@ -500,9 +510,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 45, group: "Đề 5 – Phần III", num: 3, type: "short",
+    id: 45, group: "Đề 5 – Phần III", num: 3, type: "mc",
     question: "Một bạn chạy 100 m hết 16,5 s; một bạn khác chạy hết 15,8 s. Hai bạn về đích cách nhau bao nhiêu giây?",
-    answer: "0,7",
+    options: ["0,7 s", "0,8 s", "32,3 s", "1 s"],
+    answer: 0,
     answerText: "0,7 s",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 3", section: "Câu 3", page: "trang 6 (đề 5: trang 2)", note: "16,5 − 15,8 = 0,7 s."},
@@ -510,9 +521,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 46, group: "Đề 5 – Phần III", num: 4, type: "short",
+    id: 46, group: "Đề 5 – Phần III", num: 4, type: "mc",
     question: "Nhiệt độ 104 °F tương ứng với bao nhiêu °C?",
-    answer: "40",
+    options: ["40 °C", "72 °C", "136 °C", "20 °C"],
+    answer: 0,
     answerText: "40 °C",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 4", section: "Câu 4", page: "trang 6 (đề 5: trang 2)", note: "t(°F) = t(°C) × 1,8 + 32 → t(°C) = (104 − 32) : 1,8 = 72 : 1,8 = 40 °C."},
@@ -520,9 +532,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 47, group: "Đề 5 – Phần III", num: 5, type: "short",
+    id: 47, group: "Đề 5 – Phần III", num: 5, type: "mc",
     question: "Một túi gạo 5 kg được chia đều thành 4 túi nhỏ. Mỗi túi nhỏ có khối lượng bao nhiêu gam?",
-    answer: "1250",
+    options: ["500 g", "1250 g", "125 g", "2500 g"],
+    answer: 1,
     answerText: "1250 g",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 5", section: "Câu 5", page: "trang 6 (đề 5: trang 2)", note: "5 kg : 4 = 1,25 kg; 1 kg = 1000 g → 1,25 kg = 1250 g."},
@@ -530,10 +543,11 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 48, group: "Đề 5 – Phần III", num: 6, type: "short",
+    id: 48, group: "Đề 5 – Phần III", num: 6, type: "mc",
     question: "Sắp xếp các bước đo nhiệt độ cơ thể bằng nhiệt kế y tế thuỷ ngân theo đúng thứ tự: (1) Kẹp nhiệt kế vào nách khoảng 2 – 3 phút; (2) Vẩy cho thuỷ ngân tụt xuống dưới vạch thấp nhất (chú ý an toàn); (3) Lấy nhiệt kế ra, đọc kết quả; (4) Lau sạch nhiệt kế bằng bông y tế rồi cất vào hộp.",
-    answer: "2134",
-    answerText: "2 → 1 → 3 → 4 (phiếu: 2134)",
+    options: ["1234", "2134", "2341", "3412"],
+    answer: 1,
+    answerText: "2134",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 5 – Phần III – Trắc nghiệm trả lời ngắn – Câu 6", section: "Câu 6", page: "trang 6 (đề 5: trang 2)", note: "Sách nêu thứ tự: lau sạch → vẩy thuỷ ngân tụt xuống → đặt vào nách 2–3 phút → lấy ra đọc → lau và cất. Với 4 bước đã cho: vẩy (2) → kẹp (1) → đọc (3) → lau cất (4)."},
       {doc: "Khoa học tự nhiên 6 (NXB Giáo dục và Đào tạo)", part: "Chương I: Mở đầu về khoa học tự nhiên – Bài 8: Đo nhiệt độ", section: "mục – Sử dụng nhiệt kế y tế", page: "trang 26–27", note: "Sách: lau sạch đầu kim loại → nhấn nút khởi động → đặt vào nách 2–3 phút → lấy ra đọc → lau và cất."},
@@ -718,9 +732,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 65, group: "Đề 6 – Phần III", num: 1, type: "short",
+    id: 65, group: "Đề 6 – Phần III", num: 1, type: "mc",
     question: "Một lực 45 N được biểu diễn theo tỉ xích 1 cm ứng với 15 N. Mũi tên dài bao nhiêu cm?",
-    answer: "3",
+    options: ["15 cm", "3 cm", "45 cm", "675 cm"],
+    answer: 1,
     answerText: "3 cm",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 1", section: "Câu 1", page: "trang 8 (đề 6: trang 2)", note: "45 : 15 = 3 cm."},
@@ -728,9 +743,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 66, group: "Đề 6 – Phần III", num: 2, type: "short",
+    id: 66, group: "Đề 6 – Phần III", num: 2, type: "mc",
     question: "Mũi tên biểu diễn lực kéo dài 3,5 cm, tỉ xích 1 cm ứng với 20 N. Lực kéo bằng bao nhiêu niutơn?",
-    answer: "70",
+    options: ["3,5 N", "70 N", "20 N", "140 N"],
+    answer: 1,
     answerText: "70 N",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 2", section: "Câu 2", page: "trang 8 (đề 6: trang 2)", note: "F = 3,5 × 20 = 70 N."},
@@ -738,9 +754,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 67, group: "Đề 6 – Phần III", num: 3, type: "short",
+    id: 67, group: "Đề 6 – Phần III", num: 3, type: "mc",
     question: "Một xấp 100 tờ giấy dày 9 mm. Độ dày mỗi tờ giấy bằng bao nhiêu mm?",
-    answer: "0,09",
+    options: ["0,09 mm", "0,9 mm", "9 mm", "0,009 mm"],
+    answer: 0,
     answerText: "0,09 mm",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 3", section: "Câu 3", page: "trang 8 (đề 6: trang 2)", note: "9 mm : 100 = 0,09 mm."},
@@ -748,9 +765,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 68, group: "Đề 6 – Phần III", num: 4, type: "short",
+    id: 68, group: "Đề 6 – Phần III", num: 4, type: "mc",
     question: "Một chiếc đồng hồ cát chảy hết cát trong 3 phút. Muốn đo khoảng thời gian 15 phút thì cần lật đồng hồ đó bao nhiêu lần (tính cả lần đặt đầu tiên)?",
-    answer: "5",
+    options: ["15 lần", "3 lần", "5 lần", "12 lần"],
+    answer: 2,
     answerText: "5 lần",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 4", section: "Câu 4", page: "trang 8 (đề 6: trang 2)", note: "15 : 3 = 5 lần (mỗi lần chảy hết 3 phút, tính cả lần đặt đầu)."},
@@ -758,9 +776,10 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 69, group: "Đề 6 – Phần III", num: 5, type: "short",
+    id: 69, group: "Đề 6 – Phần III", num: 5, type: "mc",
     question: "Nhiệt độ cơ thể một người tăng từ 36,5 °C lên 39,2 °C. Nhiệt độ đã tăng thêm bao nhiêu °C?",
-    answer: "2,7",
+    options: ["2,7 °C", "2,8 °C", "75,7 °C", "3 °C"],
+    answer: 0,
     answerText: "2,7 °C",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 5", section: "Câu 5", page: "trang 8 (đề 6: trang 2)", note: "39,2 − 36,5 = 2,7 °C."},
@@ -768,10 +787,11 @@ window.ALL_QUESTIONS = [
     ]
   },
   {
-    id: 70, group: "Đề 6 – Phần III", num: 6, type: "short",
+    id: 70, group: "Đề 6 – Phần III", num: 6, type: "mc",
     question: "Sắp xếp các bước đo khối lượng nước trong cốc bằng cân điện tử theo đúng thứ tự: (1) Rót nước vào cốc đang đặt trên cân; (2) Đặt cốc rỗng lên đĩa cân; (3) Nhấn nút TARE để cân trở về 0; (4) Đọc số chỉ trên màn hình.",
-    answer: "2314",
-    answerText: "2 → 3 → 1 → 4 (phiếu: 2314)",
+    options: ["1234", "3124", "2314", "2341"],
+    answer: 2,
+    answerText: "2314",
     refs: [
       {doc: "Đề cương Lý kỳ I lớp 6 (Ôn tập Khoa học tự nhiên 6 – Phần Vật lí)", part: "Đề Ôn tập số 6 – Phần III – Trắc nghiệm trả lời ngắn – Câu 6", section: "Câu 6", page: "trang 8 (đề 6: trang 2)", note: ""},
       {doc: "Khoa học tự nhiên 6 (NXB Giáo dục và Đào tạo)", part: "Chương I: Mở đầu về khoa học tự nhiên – Bài 6: Đo khối lượng", section: "mục – Dùng cân điện tử", page: "trang 21", note: "Sách: đặt cốc rỗng lên đĩa cân → nhấn nút TARE để cân trừ về 0 → rót nước vào → đọc số chỉ trên màn hình."},
